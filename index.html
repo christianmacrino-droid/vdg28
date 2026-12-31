@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VDG28 Staff</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VDG28 Staff">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+html,body{margin:0;height:100%;background:#ffffff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1f1a18}
+.tri{position:fixed;left:0;right:0;top:0;height:calc(5px + env(safe-area-inset-top,0px));background:linear-gradient(90deg,#1f7a3f 0 33.3%,#fff 33.3% 66.6%,#c8102e 66.6%);z-index:3}
+#app{position:fixed;left:0;right:0;bottom:0;top:calc(5px + env(safe-area-inset-top,0px));width:100%;height:calc(100% - 5px - env(safe-area-inset-top,0px));border:0;display:block;background:#ffffff}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#ffffff;z-index:2;transition:opacity .3s}
+#splash img{width:min(60vw,260px);border-radius:22%;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+#splash p{margin:0;color:#6b625e}
+#splash a{color:#c8102e;font-weight:600}
+#splash .alt{display:none}
+.hide{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<div id="splash">
+  <img src="icon-512.png" alt="Via del Gusto 28">
+  <p>Caricamento…</p>
+  <p class="alt" id="alt">Ci mette più del solito. <a href="https://script.google.com/macros/s/AKfycbzhhkWg_NhlWdIHPVzMys_QQao5uFWqNyBWYe4DMYMR6vG-bMRXwASCsvvmBBTSnqfK/exec" target="_blank" rel="noopener">Apri qui</a></p>
+</div>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbzhhkWg_NhlWdIHPVzMys_QQao5uFWqNyBWYe4DMYMR6vG-bMRXwASCsvvmBBTSnqfK/exec" title="Via del Gusto 28 – Staff" allow="clipboard-write"></iframe>
+<script>
+var s=document.getElementById('splash');
+document.getElementById('app').addEventListener('load',function(){s.classList.add('hide')});
+setTimeout(function(){document.getElementById('alt').style.display='block'},10000);
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script>
+</body>
+</html>
